@@ -1,0 +1,66 @@
+Test project /Users/denis/OOP_course/build-tests
+      Start  1: FoodTest.RecalculatesPfcAfterWeightChange
+ 1/31 Test  #1: FoodTest.RecalculatesPfcAfterWeightChange ......................   Passed    0.01 sec
+      Start  2: FoodTest.StoresAndUpdatesName
+ 2/31 Test  #2: FoodTest.StoresAndUpdatesName ..................................   Passed    0.00 sec
+      Start  3: FoodTest.RecalculatesPfcAfterChangingValuesPer100Grams
+ 3/31 Test  #3: FoodTest.RecalculatesPfcAfterChangingValuesPer100Grams .........   Passed    0.00 sec
+      Start  4: FoodTest.RejectsInvalidConstructorArguments
+ 4/31 Test  #4: FoodTest.RejectsInvalidConstructorArguments ....................   Passed    0.00 sec
+      Start  5: FoodTest.AcceptsZeroNutrients
+ 5/31 Test  #5: FoodTest.AcceptsZeroNutrients ..................................   Passed    0.00 sec
+      Start  6: FoodTest.RejectsNonPositiveWeight
+ 6/31 Test  #6: FoodTest.RejectsNonPositiveWeight ..............................   Passed    0.00 sec
+      Start  7: FoodTest.RejectsEmptyNameAndNegativePfc
+ 7/31 Test  #7: FoodTest.RejectsEmptyNameAndNegativePfc ........................   Passed    0.00 sec
+      Start  8: RecipeTest.CalculatesInitialTotals
+ 8/31 Test  #8: RecipeTest.CalculatesInitialTotals .............................   Passed    0.00 sec
+      Start  9: RecipeTest.EmptyRecipeHasZeroTotals
+ 9/31 Test  #9: RecipeTest.EmptyRecipeHasZeroTotals ............................   Passed    0.00 sec
+      Start 10: RecipeTest.UpdatesCaloriesAndPfcAfterAddingAndRemovingFood
+10/31 Test #10: RecipeTest.UpdatesCaloriesAndPfcAfterAddingAndRemovingFood .....   Passed    0.00 sec
+      Start 11: RecipeTest.RejectsPositionsOutsideIngredientList
+11/31 Test #11: RecipeTest.RejectsPositionsOutsideIngredientList ...............   Passed    0.00 sec
+      Start 12: RecipeTest.RemovesIngredientAtRequestedPosition
+12/31 Test #12: RecipeTest.RemovesIngredientAtRequestedPosition ................   Passed    0.00 sec
+      Start 13: RecipeTest.ResetsTotalsAfterRemovingLastIngredient
+13/31 Test #13: RecipeTest.ResetsTotalsAfterRemovingLastIngredient .............   Passed    0.00 sec
+      Start 14: RecipeTest.UpdatesNameAndInstructions
+14/31 Test #14: RecipeTest.UpdatesNameAndInstructions ..........................   Passed    0.00 sec
+      Start 15: RecipeTest.RejectsEmptyNameAndInstructions
+15/31 Test #15: RecipeTest.RejectsEmptyNameAndInstructions .....................   Passed    0.00 sec
+      Start 16: MealPlanTest.EmptyPlanHasZeroTotals
+16/31 Test #16: MealPlanTest.EmptyPlanHasZeroTotals ............................   Passed    0.00 sec
+      Start 17: MealPlanTest.SumsDifferentRecipesAndUpdatesAfterRemoval
+17/31 Test #17: MealPlanTest.SumsDifferentRecipesAndUpdatesAfterRemoval ........   Passed    0.00 sec
+      Start 18: MealPlanTest.CountsRepeatedRecipeAsTwoPortions
+18/31 Test #18: MealPlanTest.CountsRepeatedRecipeAsTwoPortions .................   Passed    0.00 sec
+      Start 19: MealPlanTest.RejectsPositionsOutsideRecipeList
+19/31 Test #19: MealPlanTest.RejectsPositionsOutsideRecipeList .................   Passed    0.00 sec
+      Start 20: MealPlanTest.RemovesRecipeAtRequestedPosition
+20/31 Test #20: MealPlanTest.RemovesRecipeAtRequestedPosition ..................   Passed    0.00 sec
+      Start 21: MealPlanTest.TruncatesCaloriesAfterSummingPortions
+21/31 Test #21: MealPlanTest.TruncatesCaloriesAfterSummingPortions .............   Passed    0.00 sec
+      Start 22: PersonTest.StoresProfileAndDailyGoals
+22/31 Test #22: PersonTest.StoresProfileAndDailyGoals ..........................   Passed    0.00 sec
+      Start 23: PersonTest.CalculatesBmiWithFractionalWeight
+23/31 Test #23: PersonTest.CalculatesBmiWithFractionalWeight ...................   Passed    0.00 sec
+      Start 24: PersonTest.UpdatesProfileAndDailyGoals
+24/31 Test #24: PersonTest.UpdatesProfileAndDailyGoals .........................   Passed    0.00 sec
+      Start 25: PersonTest.StoresAndReplacesDailyMealPlan
+25/31 Test #25: PersonTest.StoresAndReplacesDailyMealPlan ......................   Passed    0.00 sec
+      Start 26: PersonTest.RejectsInvalidProfileValues
+26/31 Test #26: PersonTest.RejectsInvalidProfileValues .........................   Passed    0.00 sec
+      Start 27: PersonTest.RejectsNegativeDailyGoals
+27/31 Test #27: PersonTest.RejectsNegativeDailyGoals ...........................   Passed    0.00 sec
+      Start 28: PersonTest.RejectsInvalidConstructorArguments
+28/31 Test #28: PersonTest.RejectsInvalidConstructorArguments ..................   Passed    0.00 sec
+      Start 29: PersonTest.AcceptsZeroDailyGoals
+29/31 Test #29: PersonTest.AcceptsZeroDailyGoals ...............................   Passed    0.00 sec
+      Start 30: NutritionItemTest.ReadsFoodRecipeAndPlanThroughSameInterface
+30/31 Test #30: NutritionItemTest.ReadsFoodRecipeAndPlanThroughSameInterface ...   Passed    0.00 sec
+      Start 31: NutritionItemTest.KeepsStoredPlanWhenOriginalObjectsChange
+31/31 Test #31: NutritionItemTest.KeepsStoredPlanWhenOriginalObjectsChange .....   Passed    0.00 sec
+
+
+Total Test time (real) =   0.09 sec

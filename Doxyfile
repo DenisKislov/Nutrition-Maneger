@@ -1,0 +1,10 @@
+PROJECT_NAME = "NutritionLIB"
+OUTPUT_LANGUAGE = English
+OUTPUT_DIRECTORY = docs
+
+INPUT = Food.h Recipe.h Mealplan.h Person.h NutritionItem.h docs
+EXAMPLE_PATH = docs
+RECURSIVE = NO
+
+GENERATE_HTML = YES
+GENERATE_LATEX = NO
