@@ -1,0 +1,56 @@
+name: Windows Portable
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: win64_mingw
+          tools: 'tools_mingw1310,qt.tools.win64_mingw1310'
+
+      - name: Build and package
+        shell: pwsh
+        run: |
+          $mingw = Join-Path $env:IQTA_TOOLS 'mingw1310_64/bin'
+          cmake -S . -B build-win -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_GUI=ON -DCMAKE_WIN32_EXECUTABLE=ON "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR" "-DCMAKE_CXX_COMPILER=$mingw/g++.exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build-win --parallel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item build-win/nutrition_app.exe dist/
+          windeployqt --release dist/nutrition_app.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          @'
+          Unicode true
+          Name "Nutrition Manager"
+          OutFile "NutritionManager.exe"
+          RequestExecutionLevel user
+          SilentInstall silent
+          SetCompressor lzma
+          Section
+            InitPluginsDir
+            SetOutPath "$PLUGINSDIR"
+            File /r "dist\*"
+            ExecWait '"$PLUGINSDIR\nutrition_app.exe"'
+          SectionEnd
+          '@ | Set-Content -Encoding ascii portable.nsi
+
+          & "${env:ProgramFiles(x86)}\NSIS\makensis.exe" portable.nsi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: NutritionManager.exe
+          archive: false
+          if-no-files-found: error
