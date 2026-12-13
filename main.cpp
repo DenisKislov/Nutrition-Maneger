@@ -10,6 +10,7 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMessageBox>
+#include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSettings>
 #include <QVariant>
@@ -121,6 +122,33 @@ std::optional<QVariantMap> read_recipe(QWidget& parent)
     };
 }
 
+void show_recipe(QWidget& parent, const Recipe& recipe)
+{
+    QDialog dialog(&parent);
+    dialog.setWindowTitle(QString::fromStdString(recipe.get_name()));
+    dialog.resize(420, 320);
+    QFormLayout form(&dialog);
+
+    QString text = "Состав\n";
+    for (const Food& food : recipe.get_compound())
+    {
+        text += QString::fromStdString(food.get_name()) + " · "
+                + QString::number(food.get_weight()) + " г\n";
+    }
+    text += "\nПриготовление\n" + QString::fromStdString(recipe.get_plan());
+
+    QPlainTextEdit details;
+    details.setReadOnly(true);
+    details.setPlainText(text);
+    form.addRow(&details);
+
+    QDialogButtonBox buttons(QDialogButtonBox::Close);
+    buttons.button(QDialogButtonBox::Close)->setText("Закрыть");
+    form.addRow(&buttons);
+    QObject::connect(&buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+    dialog.exec();
+}
+
 int main(int argc, char* argv[])
 {
     QApplication app(argc, argv);
@@ -148,6 +176,7 @@ int main(int argc, char* argv[])
     QPushButton save_profile("Сохранить профиль"), remove_profile("Удалить профиль");
     QPushButton add_plan("Создать план"), remove_plan("Удалить план");
     QPushButton add_recipe("Добавить рецепт"), remove_recipe("Удалить рецепт");
+    QPushButton view_recipe("Открыть рецепт");
     QComboBox plan_choice;
     QListWidget recipes;
     QLabel totals;
@@ -157,6 +186,7 @@ int main(int argc, char* argv[])
     form.addRow("План на день", &plan_choice);
     form.addRow(&add_plan, &remove_plan);
     form.addRow("Рецепты", &recipes);
+    form.addRow(&view_recipe);
     form.addRow(&add_recipe, &remove_recipe);
     form.addRow(&totals);
 
@@ -186,6 +216,7 @@ int main(int argc, char* argv[])
         add_plan.setEnabled(has_profile);
         remove_plan.setEnabled(has_plan);
         add_recipe.setEnabled(has_plan);
+        view_recipe.setEnabled(false);
         remove_recipe.setEnabled(false);
 
         if (!has_plan)
@@ -282,8 +313,18 @@ int main(int argc, char* argv[])
     });
 
     QObject::connect(&plan_choice, &QComboBox::currentIndexChanged, &window, update);
-    QObject::connect(&recipes, &QListWidget::currentRowChanged, &remove_recipe,
-                     [&](int row) { remove_recipe.setEnabled(row >= 0); });
+    QObject::connect(&recipes, &QListWidget::currentRowChanged, &window, [&](int row) {
+        view_recipe.setEnabled(row >= 0);
+        remove_recipe.setEnabled(row >= 0);
+    });
+    QObject::connect(&recipes, &QListWidget::itemDoubleClicked, &view_recipe, &QPushButton::click);
+
+    QObject::connect(&view_recipe, &QPushButton::clicked, &window, [&] {
+        const QVariantList items = plans.value(plan_choice.currentText()).toList();
+        const int row = recipes.currentRow();
+        if (row >= 0 && row < items.size())
+            show_recipe(window, make_recipe(items.at(row).toMap()));
+    });
 
     QObject::connect(&add_recipe, &QPushButton::clicked, &window, [&] {
         const auto recipe = read_recipe(window);
